@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Create account</h1>
+    <form id="signupForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" autocomplete="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+      <small>8 to 72 characters</small>
+
+      <label for="confirm">Confirm password</label>
+      <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+
+      <p id="message" role="alert" hidden></p>
+      <button type="submit" id="submitBtn">Sign up</button>
+    </form>
+    <p class="alt">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+  <script type="module" src="../src/js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watches</title>
+  <link rel="stylesheet" href="../css/plp.css">
+</head>
+<body>
+  <header>
+    <h1>Watch Store</h1>
+    <nav>
+      <button type="button" id="manageLink" hidden>Manage products</button>
+      <a href="login.html" id="loginLink" hidden>Log in</a>
+      <button type="button" id="logoutBtn" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="tagline">Pick your Arm Fit</h2>
+    <form id="filters" aria-label="Search and filters">
+      <input type="search" id="search" placeholder="Search watches" aria-label="Search">
+
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      <select id="brand" aria-label="Brand"><option value="">All brands</option></select>
+      <select id="gender" aria-label="Gender"><option value="">All genders</option></select>
+
+      <input type="number" id="minPrice" min="0" placeholder="Min price" aria-label="Minimum price">
+      <input type="number" id="maxPrice" min="0" placeholder="Max price" aria-label="Maximum price">
+
+      <select id="sort" aria-label="Sort by">
+        <option value="name-asc">Name: A to Z</option>
+        <option value="name-desc">Name: Z to A</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+
+      <button type="button" id="resetBtn">Reset</button>
+    </form>
+
+    <p id="summary" aria-live="polite"></p>
+    <p id="error" role="alert" hidden></p>
+    <section id="grid" class="grid" aria-label="Products"></section>
+    <nav id="pagination" class="pagination" aria-label="Pagination"></nav>
+  </main>
+
+  <dialog id="manageDialog" aria-labelledby="formTitle">
+    <header>
+      <h2 id="dialogTitle">Manage products</h2>
+      <button type="button" id="closeManage" class="secondary" aria-label="Close">&times;</button>
+    </header>
+    <p id="manageMessage" role="alert" hidden></p>
+
+    <h3 id="formTitle">Add product</h3>
+    <form id="productForm" novalidate>
+      <label>Product ID<input name="productId" required minlength="3" maxlength="40" placeholder="WATCH-001" pattern="[A-Za-z0-9_\-]+"></label>
+      <label>Name<input name="name" required minlength="2" maxlength="150"></label>
+      <label>Brand<input name="brand" required minlength="2" maxlength="100"></label>
+      <label>Category<input name="category" required minlength="2" maxlength="100"></label>
+      <label>Gender
+        <select name="gender" required>
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="unisex">Unisex</option>
+        </select>
+      </label>
+      <label>Price (INR)<input name="price" type="number" min="0" step="any" required></label>
+      <label class="wide">Image URL<input name="imageUrl" maxlength="2048" placeholder="https://..."></label>
+      <label class="wide">Description<textarea name="description" rows="3" required minlength="10" maxlength="5000"></textarea></label>
+      <div class="actions wide">
+        <button type="submit" id="saveBtn">Add product</button>
+        <button type="button" id="cancelBtn" class="secondary" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <h3>Products <span id="manageCount"></span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th></th></tr>
+        </thead>
+        <tbody id="manageRows"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <script type="module" src="../src/js/plp.js"></script>
+  <script type="module" src="../src/js/manage.js"></script>
+</body>
+</html>

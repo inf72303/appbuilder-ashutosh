@@ -1,0 +1,137 @@
+:root {
+  --bg: linear-gradient(135deg, #fff1f5 0%, #fbcfe8 50%, #f9a8d4 100%);
+  --card: #fff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #d1d5db;
+  --error: #b91c1c;
+  --error-bg: #fee2e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg) fixed;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { margin: 0; font-size: 1.25rem; }
+header a, .card a { color: var(--primary); text-decoration: none; font-weight: 600; }
+header a:hover { text-decoration: underline; }
+header nav { display: flex; align-items: center; gap: 1rem; }
+header nav [hidden] { display: none; }
+
+main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+
+.tagline {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  color: #9d174d;
+}
+
+#filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+#filters input, #filters select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  font: inherit;
+}
+
+#search { flex: 1 1 220px; }
+#minPrice, #maxPrice { width: 110px; }
+
+button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: var(--primary-dark); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+#summary { margin: 1rem 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
+#error { padding: 0.6rem 0.75rem; border-radius: 8px; background: var(--error-bg); color: var(--error); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.card .thumb { aspect-ratio: 1; background: #e5e7eb; display: grid; place-items: center; color: var(--muted); }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card .body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.card .brand { margin: 0; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.card h2 { margin: 0; font-size: 1rem; }
+.card .price { margin: auto 0 0; padding-top: 0.5rem; font-weight: 700; }
+
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 2rem 0; }
+
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 1.5rem 0; }
+.pagination button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 0.45rem 0.8rem; }
+.pagination button:hover:not(:disabled) { background: #e5e7eb; }
+.pagination button.current { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+#manageDialog {
+  width: min(900px, 94vw);
+  max-height: 90vh;
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+#manageDialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+#manageDialog > header { padding: 0 0 0.75rem; background: none; border: 0; }
+#manageDialog h2, #manageDialog h3 { margin: 0 0 0.75rem; }
+#manageDialog h3 { font-size: 1.05rem; margin-top: 1.25rem; }
+#manageDialog button.secondary { background: #e5e7eb; color: var(--text); }
+#manageDialog button.danger { background: var(--error); }
+#productForm { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; }
+#productForm label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+#productForm .wide { grid-column: 1 / -1; }
+#productForm input, #productForm select, #productForm textarea {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+}
+#productForm input[readonly] { background: #f3f4f6; }
+#manageDialog .actions { display: flex; gap: 0.5rem; }
+#manageMessage { padding: 0.6rem 0.75rem; border-radius: 8px; margin: 0 0 0.75rem; }
+#manageMessage.error { background: var(--error-bg); color: var(--error); }
+#manageMessage.success { background: #dcfce7; color: #166534; }
+#manageDialog .table-wrap { overflow-x: auto; }
+#manageDialog table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+#manageDialog th, #manageDialog td { padding: 0.5rem 0.6rem; text-align: left; border-bottom: 1px solid var(--border); }
+.row-actions { display: flex; gap: 0.4rem; white-space: nowrap; }
+.row-actions button { padding: 0.3rem 0.7rem; font-size: 0.85rem; }

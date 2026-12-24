@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="../css/pdp.css">
+</head>
+<body>
+  <header>
+    <h1>Watch Store</h1>
+    <nav><a href="plp.html" id="backLink">&larr; Back to products</a></nav>
+  </header>
+
+  <main>
+    <p id="status" aria-live="polite">Loading...</p>
+
+    <article id="product" hidden>
+      <div class="image" id="imageBox"><img id="image" alt=""></div>
+      <div class="info">
+        <p class="brand" id="brand"></p>
+        <h2 id="name"></h2>
+        <p class="price" id="price"></p>
+        <dl>
+          <dt>Product ID</dt><dd id="productId"></dd>
+          <dt>Category</dt><dd id="category"></dd>
+          <dt>Gender</dt><dd id="gender"></dd>
+        </dl>
+        <h3>Description</h3>
+        <p id="description"></p>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="../src/js/pdp.js"></script>
+</body>
+</html>
