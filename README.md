@@ -2,6 +2,8 @@
 
 Welcome to my Adobe I/O Application!
 
+Live Url: https://266146-ashutoshtest-stage.adobeio-static.net/pages/signup.html
+
 ## Setup
 
 - Populate the `.env` file in the project root and fill it as shown [below](#env)
